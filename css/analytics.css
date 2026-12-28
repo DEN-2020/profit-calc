@@ -1,0 +1,44 @@
+#pc-privacy {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  color: var(--text);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+#pc-privacy summary {
+  width: fit-content;
+  margin: auto;
+  padding: .7rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+#pc-privacy[open] {
+  padding: .75rem 1rem;
+  background: #141414;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+#pc-privacy label, #pc-privacy div {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+#pc-privacy input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--accent);
+}
+
+#pc-privacy div { margin-top: .75rem; }
+#pc-privacy button { min-height: 44px; flex: 1 1 8rem; }
+#pc-privacy :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #pc-privacy button:active { transform: scale(.97); }
+}
