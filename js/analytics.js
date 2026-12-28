@@ -56,6 +56,7 @@
           ad_storage: "denied", ad_user_data: "denied",
           ad_personalization: "denied", analytics_storage: "denied"
         });
+        gtag("set", { send_page_view: false, page_location: url, page_referrer: "" });
         gtag("js", new Date());
         gtag("config", ids.google, {
           send_page_view: false, page_location: url, page_referrer: "",
