@@ -42,6 +42,12 @@
         return;
       }
       if (provider === "google" && ids.google) {
+        // In the opaque sandbox the native accessor throws. Never expose or store cookies.
+        Object.defineProperty(document, "cookie", { get: () => "", set: () => {} });
+        // Cookieless GA4 may use the frame URL even with page_location set.
+        // Set only this frame's address to the allowlisted page, without navigating.
+        try { history.replaceState(null, "", url); } catch { return; }
+        if (location.href !== url) return;
         const tag = document.createElement("script");
         tag.referrerPolicy = "no-referrer";
         window.dataLayer = [];
